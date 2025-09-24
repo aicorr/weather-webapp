@@ -7,7 +7,7 @@ const path = require('path');
 require('dotenv').config();
 
 const weatherRoutes = require('./routes/weather');
-const { errorHandler, notFound } = require('./middleware/errorHandlers');
+const { errorHandler, notFound } = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 8247;
