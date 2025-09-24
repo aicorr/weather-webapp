@@ -19,11 +19,11 @@ docker pull $IMAGE_NAME
 
 # Stop and remove existing container
 echo "🛑 Stopping existing container..."
-docker-compose -f $COMPOSE_FILE down || true
+docker compose -f $COMPOSE_FILE down || true
 
 # Start new container
 echo "🚀 Starting new container..."
-docker-compose -f $COMPOSE_FILE up -d
+docker compose -f $COMPOSE_FILE up -d
 
 # Wait for health check
 echo "⏳ Waiting for health check..."
