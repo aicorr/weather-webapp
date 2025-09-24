@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  weather-app:
+    image: ghcr.io/aicorr/weather-dashboard:latest
+    container_name: weather-dashboard
+    environment:
+      - NODE_ENV=production
+      - PORT=8247
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+    restart: unless-stopped
+    ports:
+      - "8247:8247"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8247/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
